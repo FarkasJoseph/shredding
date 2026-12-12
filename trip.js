@@ -194,7 +194,7 @@ window.TRIP = (() => {
     estimateNote: 'Rough per person: the cheapest stay listed here that fits the group plus about 12% tax on the stay, gas, lift and ski rental at student or youth rates, and about $25 a day for food. Boards cost more to rent at some hills, and ticket tax isn\'t included. Snowshoe\'s youth rate is ages 22 and under; add about $10 a day if you\'re older.',
     colorado: 'Colorado adds flights and a rental car on top of bigger lift prices, so it stays a someday trip.',
     next: [
-      'Vote in the group chat by Friday, Dec 18',
+      'Vote in the group chat on where to go',
       'One person books the place, and everyone Venmos them their share the same day',
       'Read the stay\'s cancellation policy before booking. If someone drops out after the free-cancellation date, they still owe their share',
       'Buy lift tickets online ahead where you can. Several of these resorts charge less in advance',
