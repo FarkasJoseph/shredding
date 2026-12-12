@@ -9,7 +9,7 @@ window.TRIP = (() => {
   const resorts = [
     {
       id: 'highcountry', name: 'NC High Country', place: 'Boone and Banner Elk, NC', drive: '5h 15m', rt: 540,
-      rating: { overall: 3.5, terrain: 3.0, variety: 4.5, quality: 3.0, beginner: 3.0, why: { terrain: "Sugar: 1,200 ft, 125 acres", variety: "46 runs over 3 hills, 5 parks", quality: "3 fast lifts at Sugar, mixed reviews", beginner: "35% easy runs" } },
+      rating: { overall: 3.5, terrain: 3.0, variety: 4.5, quality: 3.0, beginner: 3.0, why: { terrain: "Sugar: 1,200 ft, 125 acres", variety: "50 runs over 3 hills, 6 parks", quality: "3 fast lifts at Sugar, mixed reviews", beginner: "28% easy runs" } },
       line: 'Three hills 20 minutes apart. Shortest drive by far.',
       stats: { vertical: '1,200 ft', trails: '20 at Sugar', lifts: '7 at Sugar', night: 'All 3 hills', snowmaking: '100%', snowfall: '50 in' },
       highlights: [
@@ -86,7 +86,7 @@ window.TRIP = (() => {
     },
     {
       id: 'massanutten', name: 'Massanutten', place: 'Shenandoah Valley, VA', drive: '8h 45m', rt: 1072,
-      rating: { overall: 2.0, terrain: 2.5, variety: 1.5, quality: 2.5, beginner: 2.0, why: { terrain: "1,175 ft but only 82 acres", variety: "23 runs, 2 parks", quality: "Little natural snow, about 15 in a year", beginner: "27% easy, learning center at the base" } },
+      rating: { overall: 2.0, terrain: 2.5, variety: 1.5, quality: 2.5, beginner: 2.0, why: { terrain: "1,175 ft but only 83 acres", variety: "23 runs, 2 parks", quality: "Little natural snow, about 15 in a year", beginner: "27% easy, learning center at the base" } },
       line: 'A full resort with big rental houses inside the gates.',
       stats: { vertical: '1,175 ft', trails: '23', lifts: '7', night: 'Not posted yet', snowmaking: '100%', snowfall: '15 in' },
       highlights: [
@@ -134,11 +134,11 @@ window.TRIP = (() => {
     },
     {
       id: 'canaan', name: 'Canaan Valley', place: 'Davis, WV', drive: '10h 10m', rt: 1170,
-      rating: { overall: 3.0, terrain: 2.5, variety: 4.5, quality: 3.5, beginner: 1.5, why: { terrain: "Timberline next door has 1,000 ft", variety: "46 runs across the two hills", quality: "117+ in of snow a year (resort figure), good reviews", beginner: "Canaan only: 20% easy, with a beginner area at the base" } },
+      rating: { overall: 3.0, terrain: 2.5, variety: 4.5, quality: 3.5, beginner: 1.5, why: { terrain: "Timberline next door has 1,000 ft", variety: "48 runs across the two hills", quality: "117+ in of snow a year (resort figure), good reviews", beginner: "Canaan only: 20% easy, with a beginner area at the base" } },
       line: 'Two small hills side by side in a high mountain valley.',
-      stats: { vertical: '850 ft', trails: '26 + 20', lifts: '4', night: 'Not midweek', snowmaking: '100%', snowfall: '117 in' },
+      stats: { vertical: '850 ft', trails: '26 + 22', lifts: '4', night: 'No', snowmaking: '100%', snowfall: '117 in' },
       highlights: [
-        'Timberline is next door, with 1,000 ft, 20 more runs and a 2-mile run',
+        'Timberline is next door, with 1,000 ft, 22 more runs and a 2-mile run',
         'College Days: lift and rental for $70 a day',
         'Davis and Thomas are tiny, cute mountain towns',
       ],
@@ -159,6 +159,18 @@ window.TRIP = (() => {
       ],
     },
   ];
+  // One row per hill for the stats table at the bottom; resort is the trip id above. From each resort's site and OnTheSnow, Dec 2026.
+  const hillStats = [
+    { hill: 'Sugar Mountain', resort: 'highcountry', vertical_ft: '1,200', summit_ft: '5,300', acres: '125', runs: '20', split: '40 / 40 / 20', snowmaking: '100%', snowfall_in: '~50', lifts: '7 (3)', parks: 'n/a', night: 'Yes, 14 of 20 slopes', reviews: '2.5 (154)' },
+    { hill: 'Beech Mountain', resort: 'highcountry', vertical_ft: '830', summit_ft: '5,506', acres: '95', runs: '17', split: '18 / 53 / 24 (+6 freestyle)', snowmaking: '100%', snowfall_in: '~43', lifts: '9 (0)', parks: '2', night: 'Yes, lifts to 9 pm Mon-Thu, 10 pm Fri-Sun', reviews: '2.6 (99)' },
+    { hill: 'App Ski Mountain', resort: 'highcountry', vertical_ft: '365', summit_ft: '4,000', acres: '27', runs: '13', split: '25 / 50 / 25', snowmaking: '100%', snowfall_in: '28', lifts: '6 (0)', parks: '4', night: 'Yes, 100% of slopes; Nov 20 to Mar 13', reviews: '3.1 (49)' },
+    { hill: 'Winterplace Ski Resort', resort: 'winterplace', vertical_ft: '603', summit_ft: '3,600', acres: '90+', runs: '28', split: '40 / 35 / 25', snowmaking: '100%', snowfall_in: '38', lifts: '9 (0)', parks: '2', night: 'Yes, 26 slopes; off Tue/Wed', reviews: '2.8 (58)' },
+    { hill: 'Wintergreen Resort', resort: 'wintergreen', vertical_ft: '1,003', summit_ft: '3,515', acres: '129', runs: '27', split: '23 / 35 / 42', snowmaking: '100%', snowfall_in: '20', lifts: '5 (2)', parks: '1', night: 'Yes, 4pm to close; midweek Jan days n/a', reviews: '2.9 (79)' },
+    { hill: 'Massanutten Resort', resort: 'massanutten', vertical_ft: '1,175', summit_ft: '2,922', acres: '83', runs: '23', split: '27 / 43 / 30', snowmaking: '100%', snowfall_in: '15', lifts: '7 (1)', parks: '2', night: 'Not posted yet', reviews: '3.2 (48)' },
+    { hill: 'Snowshoe Mountain', resort: 'snowshoe', vertical_ft: '1,500', summit_ft: '4,848', acres: '257', runs: '61', split: '40 / 33 / 27', snowmaking: '100%', snowfall_in: '111', lifts: '14 (3)', parks: '4', night: 'Yes, Silver Creek, 12 trails, to 9pm', reviews: '3.2 (161)' },
+    { hill: 'Canaan Valley Resort', resort: 'canaan', vertical_ft: '850', summit_ft: '4,280', acres: '95', runs: '26', split: '20 / 36 / 44', snowmaking: '100%', snowfall_in: '117+ (resort)', lifts: '4 (0)', parks: '1', night: 'No', reviews: '3.2 (36)' },
+    { hill: 'Timberline Mountain', resort: 'canaan', vertical_ft: '1,000', summit_ft: '4,268', acres: '100', runs: '22', split: '50 / 30 / 20', snowmaking: '100%', snowfall_in: '79', lifts: '4 (1)', parks: '2', night: 'No regular midweek; unconfirmed', reviews: '3.0 (72)' },
+  ];
   const awd = s => /AWD|4WD|chains/i.test(s.note + ' ' + s.headsUp);
   const link = (stay, plan, n) => `https://www.airbnb.com/rooms/${stay.id}?check_in=${plans[plan].checkIn}&check_out=2027-01-07&adults=${n}`;
   // Rough per-person cost: cheapest listed stay that fits the group (with 6, skip stays that need AWD unless nothing else fits), 12% tax, gas (Forester 26 mpg, plus a 32 mpg sedan for 6), lift + rental, $25/day food.
@@ -172,7 +184,7 @@ window.TRIP = (() => {
   };
   const estimate = (r, plan, n) => { const b = breakdown(r, plan, n); return b && b.total; };
   return {
-    plans, resorts, link, awd, estimate, breakdown, sizes: [3, 4, 5, 6], checked: 'Dec 11, 2026',
+    plans, resorts, hillStats, link, awd, estimate, breakdown, sizes: [3, 4, 5, 6], checked: 'Dec 11, 2026',
     cars: n => (n <= 5 ? 'Forester' : 'Forester + sedan'),
     group: 'Sized for one carload: 3 to 5 of us in the Forester, or 6 with a second car. If more people want in, say so in the chat and we will plan around it.',
     driving: 'Most of these drives are 8 to 10 hours, so we swap drivers at every gas stop, about every 2 hours.',
