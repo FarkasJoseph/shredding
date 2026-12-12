@@ -5,7 +5,7 @@ window.TRIP = (() => {
     sun: { label: 'Leave Sunday', short: 'Sun', dates: 'Jan 3 to 7', nights: 4, skiDays: 3, skiNames: 'Mon, Tue and Wed', food: 5, checkIn: '2027-01-03' },
     mon: { label: 'Leave Monday', short: 'Mon', dates: 'Jan 4 to 7', nights: 3, skiDays: 2, skiNames: 'Tue and Wed', food: 4, checkIn: '2027-01-04' },
   };
-  // ski: lift + rental per person for the plan. rent: the rental part of that (null if it only comes as a package).
+  // ski: lift + rental per person for the plan. rent: the rental part of that. skiAt: where that price comes from, if not obvious.
   const resorts = [
     {
       id: 'highcountry', name: 'NC High Country', place: 'Boone and Banner Elk, NC', drive: '5h 15m', rt: 540,
@@ -17,7 +17,8 @@ window.TRIP = (() => {
         'App Ski Mountain lights every slope and runs 4 terrain parks',
         'Boone is a college town, so there is stuff to do at night',
       ],
-      deal: 'App Ski Mountain student rate: $46 lift, bought online ahead. Bring your student ID and class schedule. Rental from $32 a day for skis; snowboards cost more',
+      deal: 'App Ski Mountain student rate: $46 lift, bought online ahead. Bring your student ID and class schedule. Rental from $32 a day for skis; snowboards cost more. Sugar is about $65 a weekday for adults; Beech hasn\'t posted 2027 prices',
+      skiAt: 'at App Ski Mountain, student rate',
       dealUrl: 'https://appskimtn.com/ski-tickets',
       ski: { sun: 234, mon: 156 }, rent: { sun: 96, mon: 64 },
       first: { text: 'App Ski Mountain does a 1-hour beginner group lesson for $37. It stays on the learning area, so you still get the rest of the day.', url: 'https://appskimtn.com/lessons' },
@@ -35,7 +36,7 @@ window.TRIP = (() => {
     },
     {
       id: 'winterplace', name: 'Winterplace', place: 'Ghent, WV', drive: '6h 55m', rt: 900,
-      rating: { overall: 2.0, terrain: 1.5, variety: 2.0, quality: 2.0, beginner: 3.5, why: { terrain: "603 ft, 90 acres", variety: "28 runs, 2 parks", quality: "No fast lifts, average reviews", beginner: "40% easy runs" } },
+      rating: { overall: 2.5, terrain: 1.5, variety: 2.0, quality: 2.0, beginner: 3.5, why: { terrain: "603 ft, 90 acres", variety: "28 runs, 2 parks", quality: "No fast lifts, average reviews", beginner: "40% easy runs" } },
       line: 'Small and easygoing, right off I-77.',
       stats: { vertical: '603 ft', trails: '28', lifts: '9', night: 'Mon only', snowmaking: '100%', snowfall: '38 in' },
       highlights: [
@@ -43,10 +44,10 @@ window.TRIP = (() => {
         'Biggest snow tubing park in West Virginia',
         'Lift tickets are $60 on Tuesday and Wednesday',
       ],
-      deal: 'No student deal. Tickets $89 Monday, $60 Tuesday and Wednesday. Rental $42 a day, or $105 for 3 days',
+      deal: 'No student deal. Tickets $89 Monday, $60 Tuesday and Wednesday. Rental $42 a day, $75 for 2 days or $105 for 3 days',
       dealUrl: 'https://winterplace.com/tickets-passes/lift-tickets',
       ski: { sun: 314, mon: 195 }, rent: { sun: 105, mon: 75 },
-      first: { text: 'The Learn-to package is a full-day lift ticket, rental and a 90-minute beginner lesson. The 2027 price isn\'t posted yet.', url: 'https://shop.winterplace.com/learnto' },
+      first: { text: 'There\'s a 90-minute first-timer group lesson at 10am, noon, 2pm and 4pm. Book online at least a day ahead.', url: 'https://winterplace.com/learn-to/take-a-lesson' },
       photos: [
         { f: "winterplace-1.webp", cap: "Winterplace from above", author: "Skiwinterplace", license: "CC BY-SA 4.0", page: "https://commons.wikimedia.org/wiki/File:Winterplace_Ski_Resort_from_above.jpg" },
         { f: "winterplace-2.webp", cap: "Tubing runs lit up at night", author: "HalfGig", license: "CC BY-SA 3.0", page: "https://commons.wikimedia.org/wiki/File:Winterplace_snow_tubing_runs.jpg" },
@@ -61,7 +62,7 @@ window.TRIP = (() => {
     },
     {
       id: 'wintergreen', name: 'Wintergreen', place: 'Blue Ridge, VA', drive: '8h 10m', rt: 980,
-      rating: { overall: 2.0, terrain: 3.0, variety: 2.0, quality: 2.5, beginner: 1.5, why: { terrain: "1,003 ft, 129 acres", variety: "27 runs, 1 park", quality: "2 fast six-packs, little natural snow", beginner: "Only 23% easy, 42% advanced" } },
+      rating: { overall: 2.5, terrain: 3.0, variety: 2.0, quality: 2.5, beginner: 1.5, why: { terrain: "1,003 ft, 129 acres", variety: "27 runs, 1 park", quality: "2 fast six-packs, little natural snow", beginner: "Only 23% easy, 42% advanced" } },
       line: 'Steep, fast lifts, and the best student deal we found.',
       stats: { vertical: '1,003 ft', trails: '27', lifts: '5', night: 'From 4pm', snowmaking: '100%', snowfall: '20 in' },
       highlights: [
@@ -74,7 +75,7 @@ window.TRIP = (() => {
       ski: { sun: 177, mon: 118 }, rent: { sun: 60, mon: 40 },
       first: { text: 'Student Daze takes 25% off the Never Ever group lesson if you rent. The lesson price itself isn\'t posted.', url: 'https://www.wintergreenresort.com/lessons/' },
       photos: [
-        { f: "wintergreen-1.webp", cap: "Carving toward the Blue Ridge Express", author: "Kyle T.", license: "CC BY 2.0", page: "https://www.flickr.com/photos/wackyland/383039520/" },
+        { f: "wintergreen-1.webp", cap: "A February weekend at Wintergreen", author: "Kyle T.", license: "CC BY 2.0", page: "https://www.flickr.com/photos/wackyland/383039520/" },
       ],
       gear: { shop: "Resort shop in the Skyline Pavilion. Rossignol skis, new HEAD boots", quality: "Few reviews, but the boots were just replaced", tip: "Student Daze is window-only, so get there when it opens" },
       trailMaps: [{ hill: "Wintergreen", url: "https://www.wintergreenresort.com/wp-content/uploads/2023/07/wintergreen-trail-map.pdf" }],
@@ -87,7 +88,7 @@ window.TRIP = (() => {
       id: 'massanutten', name: 'Massanutten', place: 'Shenandoah Valley, VA', drive: '8h 45m', rt: 1072,
       rating: { overall: 2.0, terrain: 2.5, variety: 1.5, quality: 2.5, beginner: 2.0, why: { terrain: "1,175 ft but only 82 acres", variety: "23 runs, 2 parks", quality: "Little natural snow, about 15 in a year", beginner: "27% easy, learning center at the base" } },
       line: 'A full resort with big rental houses inside the gates.',
-      stats: { vertical: '1,175 ft', trails: '23', lifts: '7', night: 'Mon only, last season', snowmaking: '100%', snowfall: '15 in' },
+      stats: { vertical: '1,175 ft', trails: '23', lifts: '7', night: 'Not posted yet', snowmaking: '100%', snowfall: '15 in' },
       highlights: [
         'Rental homes with hot tubs and saunas a few minutes from the lifts',
         'Indoor waterpark and night tubing if anyone wants a day off',
@@ -116,7 +117,7 @@ window.TRIP = (() => {
         'Most vertical of the six, 1,500 ft',
         'Upside down: you start at the village up top and ski down',
       ],
-      deal: 'No student deal we could find. Ages 13 to 22 paid about $90 a weekday or $180 for 2 days last season; 2027 prices aren\'t posted yet. Rental $55 a day',
+      deal: 'No student deal we could find. About $90 a weekday for ages 13 to 22, or $100 if you\'re 23 or older (OnTheSnow\'s 2027 list). Rental $55 a day',
       dealUrl: 'https://www.snowshoemtn.com/plan-your-trip/lift-tickets-season-pass',
       ski: { sun: 435, mon: 290 }, rent: { sun: 165, mon: 110 },
       first: { text: 'Mountain Ready is a 1.5-hour first-timer lesson (13 and up) with cheaper add-on rental and a beginner-area lift ticket. Price not posted yet.', url: 'https://www.snowshoemtn.com/plan-your-trip/snowboard-ski-lessons' },
@@ -127,22 +128,23 @@ window.TRIP = (() => {
       trailMaps: [{ hill: "Snowshoe", url: "https://www.snowshoemtn.com/mountain-info/maps" }],
       gear: { shop: "Four resort shops, pick up at the one nearest your run", quality: "No independent reviews of the gear found", tip: "Reserve online; Ski Barn in Slatyfork is an off-mountain option" },
       stays: [
-        { id: '22343574', name: 'Overlook Village townhouse', area: '10 to 15 min to the top', sleeps: 6, beds: '3 bedrooms, shared hot tub', price: { mon: 1005, sun: 1305 }, note: 'Superhost, usually booked', rating: 4.82, reviews: 224, badge: "Guest favorite", rooms: "Queen, double, loft with queen + sofa bed. 1 bath", amenities: ["Shared outdoor hot tub", "Full kitchen, 2 TVs", "Parking at the door, plowed daily"], headsUp: "One bath for 6. A bit dated" },
+        { id: '22343574', name: 'Overlook Village townhouse', area: '10 to 15 min to the top', sleeps: 6, beds: '3 bedrooms, shared hot tub', price: { mon: 1005, sun: 1305 }, note: 'Usually booked, grab it early', rating: 4.82, reviews: 224, badge: "Guest favorite", rooms: "Queen, double, loft with queen + sofa bed. 1 bath", amenities: ["Shared outdoor hot tub", "Full kitchen, 2 TVs", "Parking at the door, plowed daily"], headsUp: "One bath for 6. A bit dated" },
         { id: '761532420069122585', name: 'Peaceful Mountain Cabin', area: 'About 8 miles out', sleeps: 8, beds: '3 bedrooms, fire pit, creek', price: { mon: 1216, sun: 1675 }, note: 'By a creek, with a fire pit', rating: 5.0, reviews: 73, badge: "Guest favorite", rooms: "3 queens, sofa bed. 1 bath", amenities: ["Gas fireplace, deck, fire pit", "Full kitchen, washer and dryer", "Quiet and private, fast wifi"], headsUp: "No cell service. One bath for 8" },
       ],
     },
     {
       id: 'canaan', name: 'Canaan Valley', place: 'Davis, WV', drive: '10h 10m', rt: 1170,
-      rating: { overall: 3.0, terrain: 2.5, variety: 4.5, quality: 3.5, beginner: 1.5, why: { terrain: "Timberline next door has 1,000 ft", variety: "46 runs across the two hills", quality: "117+ in of snow a year (resort figure), good reviews", beginner: "Only 20% easy, but a beginner area at the base" } },
+      rating: { overall: 3.0, terrain: 2.5, variety: 4.5, quality: 3.5, beginner: 1.5, why: { terrain: "Timberline next door has 1,000 ft", variety: "46 runs across the two hills", quality: "117+ in of snow a year (resort figure), good reviews", beginner: "Canaan only: 20% easy, with a beginner area at the base" } },
       line: 'Two small hills side by side in a high mountain valley.',
-      stats: { vertical: '850 ft', trails: '26 + 20', lifts: '3', night: 'Not midweek', snowmaking: '100%', snowfall: '117 in' },
+      stats: { vertical: '850 ft', trails: '26 + 20', lifts: '4', night: 'Not midweek', snowmaking: '100%', snowfall: '117 in' },
       highlights: [
         'Timberline is next door, with 1,000 ft, 20 more runs and a 2-mile run',
         'College Days: lift and rental for $70 a day',
         'Davis and Thomas are tiny, cute mountain towns',
       ],
-      deal: 'College Days: $70 a day for lift + rental, midweek, not on holidays. Call 304-866-4123 to check Jan 4 to 6',
-      ski: { sun: 210, mon: 140 }, rent: null,
+      deal: 'College Days at Canaan: $55 lift only or $70 with rental, midweek, not on holidays. Call 304-866-4123 to check Jan 4 to 6. Timberline is a separate ticket, $114 a day',
+      dealUrl: 'https://www.canaanresort.com/winter-activities/ski-deals-promotions',
+      ski: { sun: 210, mon: 140 }, rent: { sun: 45, mon: 30 },
       first: { text: 'The Never Ever lesson is $25 with a beginner-area lift pass, weekdays at 1pm. Rental is extra.', url: 'https://www.canaanresort.com/winter-activities/lessons-programs' },
       photos: [
         { f: "canaan-1.webp", cap: "Riding the chair at Timberline", author: "Daimon Eklund", license: "CC BY-NC 2.0", page: "https://www.flickr.com/photos/slack13/2342230386/" },
@@ -157,26 +159,28 @@ window.TRIP = (() => {
       ],
     },
   ];
+  const awd = s => /AWD|4WD|chains/i.test(s.note + ' ' + s.headsUp);
   const link = (stay, plan, n) => `https://www.airbnb.com/rooms/${stay.id}?check_in=${plans[plan].checkIn}&check_out=2027-01-07&adults=${n}`;
-  // Rough per-person cost: cheapest listed stay that fits the group, 12% tax, gas (Forester 26 mpg, plus a 32 mpg sedan for 6), lift + rental, $25/day food.
+  // Rough per-person cost: cheapest listed stay that fits the group (with 6, skip stays that need AWD unless nothing else fits), 12% tax, gas (Forester 26 mpg, plus a 32 mpg sedan for 6), lift + rental, $25/day food.
   const breakdown = (r, plan, n) => {
-    const fits = r.stays.filter(s => s.sleeps >= n && s.price[plan]).sort((a, b) => a.price[plan] - b.price[plan]);
+    const fits = r.stays.filter(s => s.sleeps >= n && s.price[plan]).sort((a, b) => (n === 6) * (awd(a) - awd(b)) || a.price[plan] - b.price[plan]);
     if (!fits.length) return null;
     const s = fits[0], gas = (r.rt / 26) * 3 + (n === 6 ? (r.rt / 32) * 3 : 0);
-    const R = Math.round, parts = { stay: R(s.price[plan] * 1.12 / n), stayName: s.name, gas: R(gas / n), ski: r.ski[plan], rent: r.rent ? r.rent[plan] : null, food: 25 * plans[plan].food };
+    const R = Math.round, parts = { stay: R(s.price[plan] * 1.12 / n), stayName: s.name, awd: n === 6 && awd(s), gas: R(gas / n), ski: r.ski[plan], rent: r.rent ? r.rent[plan] : null, food: 25 * plans[plan].food };
     parts.total = parts.stay + parts.gas + parts.ski + parts.food;
     return parts;
   };
   const estimate = (r, plan, n) => { const b = breakdown(r, plan, n); return b && b.total; };
   return {
-    plans, resorts, link, estimate, breakdown, sizes: [3, 4, 5, 6], checked: 'Dec 11, 2026',
+    plans, resorts, link, awd, estimate, breakdown, sizes: [3, 4, 5, 6], checked: 'Dec 11, 2026',
     cars: n => (n <= 5 ? 'Forester' : 'Forester + sedan'),
     group: 'Sized for one carload: 3 to 5 of us in the Forester, or 6 with a second car. If more people want in, say so in the chat and we will plan around it.',
+    driving: 'Most of these drives are 8 to 10 hours, so we swap drivers at every gas stop, about every 2 hours.',
     ratingNote: 'Scores are 1 to 5, mostly from OnTheSnow numbers. Terrain: vertical and acres. Variety: runs and parks within about 20 minutes. Snow and lifts: natural snowfall, fast lifts, skier reviews. Beginner: share of easy runs. Overall is the average of the four, rounded to the nearest half point.',
     ratingLabels: { terrain: 'Terrain', variety: 'Variety', quality: 'Snow and lifts', beginner: 'Beginner friendly' },
     ratingShort: { terrain: 'Terrain', variety: 'Variety', quality: 'Snow', beginner: 'Beginner' },
-    estimateNote: 'Rough per person: the cheapest stay listed here that fits the group plus about 12% tax, gas, lift and rental at student or youth rates (Snowshoe\'s youth rate is ages 22 and under), and about $25 a day for food.',
-    colorado: 'Colorado would be well over $1,000 each once you add flights, so it stays a someday trip.',
+    estimateNote: 'Rough per person: the cheapest stay listed here that fits the group plus about 12% tax on the stay, gas, lift and ski rental at student or youth rates, and about $25 a day for food. Boards cost more to rent at some hills, and ticket tax isn\'t included. Snowshoe\'s youth rate is ages 22 and under; add about $10 a day if you\'re older.',
+    colorado: 'Colorado adds flights and a rental car on top of bigger lift prices, so it stays a someday trip.',
     next: [
       'Vote in the group chat by Friday, Dec 18',
       'One person books the place, and everyone Venmos them their share the same day',
