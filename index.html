@@ -118,7 +118,7 @@ main{position:relative;z-index:1}
 .dots a{font-weight:600;text-underline-offset:2px}
 .cbody>.why-dd{margin-top:4px}
 .gear{margin-top:16px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.maps{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:16px}
+.maps{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:20px}
 .ml{flex-basis:100%;font-size:var(--t2);font-weight:700;color:var(--ink)}
 .mapb{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:#fff;font-size:var(--t2);font-weight:600;text-decoration:none;box-shadow:0 1px 2px rgba(20,30,45,.06)}
 .mapb:hover{border-color:#cbbfae}
@@ -558,6 +558,7 @@ const pairs = rows => { const dl = el('dl', 'why'); rows.forEach(([k, v]) => dl.
 const bar = v => { const t = el('span', 'bt'), f = el('i'); t.setAttribute('aria-hidden', 'true'); f.style.width = (v / 5 * 100) + '%'; t.append(f); return t; };
 const dots = items => { const ul = el('ul', 'dots'); items.forEach(x => { const li = el('li'); li.append(...[].concat(x)); ul.append(li); }); return ul; };
 const ext = (cls, txt, href) => { const a = el('a', cls, txt); a.href = href; a.target = '_blank'; a.rel = 'noopener'; a.insertAdjacentHTML('beforeend', EXT); return a; };
+const AWD = s => /AWD|4WD|chains/i.test(s.note + ' ' + s.headsUp);
 const tel = s => s.split(/(\d{3}-\d{3}-\d{4})/).map((x, k) => { if (!(k % 2)) return x; const a = el('a', null, x); a.href = 'tel:+1' + x.replace(/-/g, ''); return a; });
 
 const cards = RS.map((r, i) => {
@@ -571,7 +572,7 @@ const cards = RS.map((r, i) => {
   po.append(h, el('p', 'pitch', r.line), meta);
   car.prepend(po);
   const R = r.rating, score = el('div', 'score'), ov = el('div', 'ov'), bars = el('div', 'bars');
-  ov.append(el('span', null, 'Overall'), el('b', null, fmtR(R.overall)), el('span', null, 'out of 5'));
+  ov.append(el('span', null, 'Overall'), el('b', null, fmtR(R.overall)), el('span', null, '/ 5'));
   RK.forEach(k => { const b = el('div', 'br'); b.append(el('span', 'bl', T.ratingLabels[k]), el('span', 'bv', fmtR(R[k])), bar(R[k])); bars.append(b); });
   score.append(ov, bars);
   const why = drop('Why these scores', 'why-dd', pairs(RK.map(k => [T.ratingLabels[k], R.why[k]])));
@@ -580,12 +581,17 @@ const cards = RS.map((r, i) => {
     const li = el('li'); li.append(el('span', 'v', v), el('span', 'k', k)); stats.append(li);
   });
   const hl = el('ul', 'hl'); hls(r).forEach(x => hl.append(el('li', null, x)));
-  const deal = el('p', 'deal'); deal.append(el('b', null, 'Tickets'), ...tel(r.deal));
+  const block = (label, text, link, url) => { const d = el('div', 'deal'), p = el('p'); p.append(...tel(text)); d.append(el('span', 'ml', label), p); if (url) d.append(ext('more-l', link, url)); return d; };
+  const deal = block('Tickets', r.deal, 'Ticket page', r.dealUrl);
+  const first = block('First time on skis?', r.first.text, 'Lessons', r.first.url);
+  // cost: headline plus a breakdown that update() fills
+  const cost = el('div', 'cost'), est = el('p', 'est'), brk = el('dl', 'brk'), gearNote = el('p');
+  cost.append(est, drop("What's in it", null, brk, gearNote));
   const maps = el('div', 'maps'), many = r.trailMaps.length > 1;
-  if (many) maps.append(el('span', 'ml', 'Trail maps'));
-  r.trailMaps.forEach(m => { const a = ext('mapb', many ? m.hill : 'Trail map', m.url); if (many) a.setAttribute('aria-label', m.hill + ' trail map'); maps.append(a); });
+  maps.append(el('span', 'ml', many ? 'Trail maps' : 'Trail map'));
+  r.trailMaps.forEach(m => { const a = ext('mapb', many ? m.hill : 'Open the map', m.url); if (many) a.setAttribute('aria-label', m.hill + ' trail map'); maps.append(a); });
   const gear = drop('Renting gear', 'gear', pairs([['Where', r.gear.shop], ['Reviews', r.gear.quality], ['Tip', r.gear.tip]]));
-  const est = el('p', 'est'), row = el('div', 'stays');
+  const row = el('div', 'stays');
   const stays = r.stays.map(s => {
     const box = el('div', 'stay'), a = el('a', 'sl'), hd = el('span', 'sh'), nm = el('span', 'sht');
     a.target = '_blank'; a.rel = 'noopener';
@@ -595,14 +601,16 @@ const cards = RS.map((r, i) => {
     if (s.badge && !(s.rating == null && /new/i.test(s.badge))) rate.append(el('span', 'bdg', s.badge));
     go.insertAdjacentHTML('beforeend', EXT); pr.append(price, go);
     a.title = s.beds;
-    a.append(hd, pr, tot, rate, el('span', 'so', s.note));
+    const warn = el('span', 'warn', 'Needs AWD, so the sedan may not make it');
+    a.append(hd, pr, tot, rate, el('span', 'so', s.note), warn);
+    if (s.age) a.append(el('span', 'warn', s.age));
     const hu = el('p', 'hu'); hu.append(el('b', null, 'Heads up: '), s.headsUp);
-    box.append(a, drop('Details', 'sd', el('p', null, s.rooms), dots(s.amenities), hu));
-    row.append(box); return { s, a, box, price, tot };
+    box.append(a, drop('Details', 'sd', el('p', null, s.rooms), dots(s.amenities), el('p', null, 'Age rule: ' + (s.age || 'none in the house rules')), hu));
+    row.append(box); return { s, a, box, price, tot, go, warn };
   });
-  body.append(score, why, stats, hl, deal, est, maps, gear, el('h3', null, 'Where to stay'), row);
+  body.append(cost, score, why, stats, hl, deal, first, maps, gear, el('h3', null, 'Where to stay'), row);
   card.append(car, body); sec.append(card); $('stops').append(sec);
-  return { r, card, h, est, stays };
+  return { r, card, h, est, brk, gearNote, stays };
 });
 
 /* ---------- trail map ---------- */
@@ -748,16 +756,14 @@ $('dJump').addEventListener('click', () => { if (sel >= 0) { backMap = 1; go(sel
 $('estNote').textContent = T.estimateNote;
 
 /* ---------- summit: compare + before you go ---------- */
+const cmpCost = [];
 {
-  const head = el('div', 'cr ch');
-  head.setAttribute('aria-hidden', 'true');
-  head.append(el('span', 'cn', 'Trip'), el('span', 'co', 'Overall'), ...RK.map(k => el('span', null, T.ratingLabels[k])));
-  $('cmpRows').append(head);
   RS.forEach(r => {
-    const row = el('div', 'cr'), co = el('span', 'co', fmtR(r.rating.overall));
+    const row = el('div', 'cr'), co = el('span', 'co', fmtR(r.rating.overall)), cm = el('span', 'cm'), cs = el('div', 'cs');
     co.append(el('small', null, ' / 5'));
-    row.append(el('span', 'cn', r.name), co, ...RK.map(k => { const c = el('span', 'cc'); c.append(el('span', 'sr', T.ratingLabels[k] + ' '), bar(r.rating[k]), fmtR(r.rating[k])); return c; }));
-    $('cmpRows').append(row);
+    RK.forEach(k => { const c = el('span', 'cc'); c.append(el('span', 'k', T.ratingShort[k]), el('b', null, fmtR(r.rating[k])), bar(r.rating[k])); cs.append(c); });
+    row.append(el('span', 'cn', r.name), co, cm, cs);
+    $('cmpRows').append(row); cmpCost.push([r, cm]);
   });
   $('rNote').textContent = T.ratingNote;
 
@@ -765,35 +771,32 @@ $('estNote').textContent = T.estimateNote;
   const byId = id => RS.find(r => r.id === id) || {};
   const sizesBy = {};
   T.sizes.forEach(k => (sizesBy[T.cars(k)] = sizesBy[T.cars(k)] || []).push(k));
-  const rule = T.fine.find(x => /house rules/i.test(x));
   const monOnly = stays.filter(s => !s.price.sun).map(s => s.name + ' (' + s.at + ')');
-  const awd = stays.filter(s => /AWD|4WD|chains/i.test(s.note + ' ' + s.headsUp)).map(s => s.name);
+  const awd = stays.filter(AWD).map(s => s.name + ' (' + s.at + ')');
   const phone = (byId('canaan').deal || '').match(/\d{3}-\d{3}-\d{4}/);
   const items = [
-    ['Sunday or Monday?', [dots(Object.values(PL).map(P => P.label + ': ' + P.dates + ', ' + P.nights + ' nights, ' + P.skiDays + ' days of skiing').concat(monOnly.length ? ['Monday start only: ' + monOnly.join(', ')] : []))]],
-    ['Cars', [dots(Object.keys(sizesBy).map(c => { const z = sizesBy[c]; return (z.length > 1 ? z[0] + ' to ' + z[z.length - 1] : z[0]) + ' of us: ' + c; }).concat(['With 6, the cost estimate adds gas for the second car']))]],
-    ['Student deals and what to bring', [el('p', null, 'Bring your student ID. Then:'), dots([
-      byId('wintergreen').name + ': join the free e-Club a day ahead, then buy Student Daze at the window',
-      'App Ski Mountain (' + byId('highcountry').name + '): buy online with your student ID and class schedule',
+    ['Sunday or Monday?', [dots(Object.values(PL).map(P => P.label + ': ' + P.dates + ', ' + P.nights + ' nights. Ski ' + P.skiNames + ', drive home Thursday').concat(monOnly.length ? ['Only open if we leave Monday: ' + monOnly.join(', ')] : []))]],
+    ['Cars', [el('p', null, T.group), dots(Object.keys(sizesBy).map(c => { const z = sizesBy[c]; return (z.length > 1 ? z[0] + ' to ' + z[z.length - 1] : z[0]) + ' of us: ' + c; }).concat(['With 6, the cost estimate adds gas for the second car'], awd.length ? ['With 6, these stays say they need AWD, so the sedan may not make it: ' + awd.join(', ')] : []))]],
+    ['Student deals', [dots([
+      [byId('wintergreen').name + ': join the free ', out(null, 'e-Club', 'https://www.wintergreenresort.com/eclub/'), ' at least a day ahead, then buy ', out(null, 'Student Daze', byId('wintergreen').dealUrl), ' at the window with your student ID'],
+      ['App Ski Mountain (' + byId('highcountry').name + '): ', out(null, 'buy online', byId('highcountry').dealUrl), ' ahead, then show your student ID and class schedule at pickup'],
       phone ? [byId('canaan').name + ': call ', ...tel(phone[0]), ' to confirm College Days for Jan 4 to 6'] : null,
-      byId('snowshoe').name + ': ages 13 to 22 get any 3 of 4 days for $195',
+      byId('snowshoe').name + ': no student deal, but ages 22 and under get the youth price',
     ].filter(Boolean))]],
-    ['Booking', [dots([rule].concat(
-      stays.filter(s => /under 25/i.test(s.note)).map(s => s.name + ' at ' + s.at + ': ' + s.note),
-      awd.length ? ['Bring AWD or chains for: ' + awd.join('; ')] : [],
-      ['The Airbnb links on each stay fill in your dates and group size'],
-    ).filter(Boolean))]],
-    ['The fine print', [dots(T.fine.filter(x => x !== rule))]],
+    ['What to bring', [dots(T.pack)]],
+    ['Booking', [dots([T.ageRule, 'The Airbnb links on each stay fill in your dates and group size'])]],
+    ['Next steps', [dots(T.next)], true],
+    ['The fine print', [dots(T.fine)]],
   ];
-  items.forEach(([label, kids]) => $('bfg').append(drop(label, null, ...kids)));
+  items.forEach(([label, kids, open]) => { const d = drop(label, null, ...kids); d.open = !!open; $('bfg').append(d); });
 }
 
 /* ---------- controls ---------- */
 const segBtns = [];
 document.querySelectorAll('.seg').forEach(seg => {
-  const opts = seg.dataset.k === 'n' ? T.sizes.map(s => [s, String(s), s + ' people']) : Object.keys(PL).map(k => [k, PL[k].short + ', ' + PL[k].nights + ' nights', PL[k].label + ', ' + PL[k].dates + ', ' + PL[k].nights + ' nights']);
-  opts.forEach(([v, txt, lab]) => {
-    const b = el('button', null, txt); b.type = 'button'; b.setAttribute('aria-label', lab);
+  const opts = seg.dataset.k === 'n' ? T.sizes.map(s => [s, String(s), ' people']) : Object.keys(PL).map(k => [k, PL[k].short + ', ' + PL[k].nights + ' nights', ' (' + PL[k].dates + ')']);
+  opts.forEach(([v, txt, extra]) => {
+    const b = el('button', null, txt); b.type = 'button'; b.append(el('span', 'sr', extra));
     b.addEventListener('click', () => { if (seg.dataset.k === 'n') n = v; else plan = v; update(true); });
     segBtns.push([b, seg.dataset.k, v]); seg.append(b);
   });
@@ -823,20 +826,30 @@ function trayInfo() {
 function update(changed) {
   const P = PL[plan];
   $('hDates').textContent = P.dates;
-  $('setT').textContent = n + ' of us, ' + P.short;
+  $('setT').textContent = n + ' of us, leave ' + P.short;
   segBtns.forEach(([b, k, v]) => b.setAttribute('aria-pressed', String(k === 'n' ? v === n : v === plan)));
   cards.forEach(c => {
-    const e = T.estimate(c.r, plan, n);
-    c.est.textContent = e ? 'About ' + money(e) + ' each with ' + n + ' of us' : 'Nothing listed here fits ' + n + ' of us';
+    const b = T.breakdown(c.r, plan, n);
+    c.est.replaceChildren(b ? 'About ' + money(b.total) + ' each' : 'Nothing listed here fits ' + n + ' of us', el('small', null, n + ' of us, leaving ' + P.label.slice(6) + ', ' + P.nights + ' nights'));
+    c.brk.replaceChildren(); c.gearNote.textContent = '';
+    if (b) {
+      [['Stay: ' + b.stayName + ', with tax', b.stay], ['Gas' + (n === 6 ? ', two cars' : ''), b.gas], ['Lift + rental, ' + P.skiDays + ' days', b.ski], ['Food, $25 a day', b.food]]
+        .forEach(([k, v]) => c.brk.append(el('dt', null, k), el('dd', null, money(v))));
+      c.gearNote.textContent = b.rent ? 'About ' + money(b.rent) + ' less if you bring your own gear.' : 'Rental only comes bundled with the College Days ticket here.';
+    }
     if (changed && !reduce) { c.est.classList.remove('pulse'); void c.est.offsetWidth; c.est.classList.add('pulse'); }
-    c.stays.forEach(({ s, a, box, price, tot }) => {
-      const p = s.price[plan], off = s.sleeps < n || !p;
-      a.href = T.link(s, plan, n); box.classList.toggle('off', off);
-      price.textContent = s.sleeps < n ? 'Too small for ' + n : !p ? (plan === 'sun' ? 'Monday start only' : 'Sunday start only') : money(p / n) + ' each';
-      tot.textContent = off ? '' : money(p) + ' for ' + P.nights + ' nights';
-      tot.hidden = off;
+    c.stays.forEach(({ s, a, box, price, tot, go, warn }) => {
+      const p = s.price[plan], small = s.sleeps < n, off = small || !p;
+      if (small) a.removeAttribute('href'); else a.href = T.link(s, plan, n);
+      go.hidden = small; box.classList.toggle('off', off);
+      price.textContent = small ? 'Too small for ' + n : !p ? (plan === 'sun' ? 'Only open if we leave Monday' : 'Only open if we leave Sunday') : money(p / n) + ' each';
+      // keep the line's height so the card doesn't jump
+      tot.textContent = off ? '-' : money(p) + ' for ' + P.nights + ' nights';
+      tot.classList.toggle('gone', off);
+      warn.hidden = !(n === 6 && AWD(s));
     });
   });
+  cmpCost.forEach(([r, cm]) => { const e = T.estimate(r, plan, n); cm.replaceChildren(r.drive + ' drive, '); cm.append(e ? el('b', null, 'about ' + money(e) + ' each') : 'nothing fits ' + n); });
   const cars = T.cars(n);
   $('carIc').innerHTML = CAR(36).repeat(/\+/.test(cars) ? 2 : 1);
   $('carT').textContent = 'Taking the ' + cars;
@@ -844,11 +857,15 @@ function update(changed) {
   fillInfo();
   trayInfo();
   riders();
+  trayY = scrollY;
 }
 $('ride').addEventListener('click', () => go(1));
 const tray = $('tray'), setB = $('setB');
 let trayY = 0;
-const openTray = o => { tray.hidden = !o; setB.setAttribute('aria-expanded', String(o)); if (o) { trayY = scrollY; trayInfo(); } };
+const openTray = o => {
+  if (!o && tray.contains(document.activeElement)) setB.focus({ preventScroll: true });
+  tray.hidden = !o; setB.setAttribute('aria-expanded', String(o)); if (o) { trayY = scrollY; trayInfo(); }
+};
 setB.addEventListener('click', e => { e.stopPropagation(); openTray(tray.hidden); });
 tray.addEventListener('click', e => e.stopPropagation());
 document.addEventListener('click', () => openTray(false));
@@ -928,6 +945,7 @@ function layout() {
   sctx.clearRect(0, 0, snowC.width, snowC.height);
 }
 const absTop = e => e.getBoundingClientRect().top + scrollY;
+const de = document.documentElement;
 // A[i]: scroll where stop i is "arrived". B[i]: where the chair comes out from behind card i (phones).
 function measure() {
   const off = reduce ? 16 : mob ? gy1 + 185 * cs + 16 : H * .1, maxS = Math.max(0, document.documentElement.scrollHeight - innerHeight);
@@ -947,10 +965,12 @@ function pFrom(y) {
   }
   return A.length - 1;
 }
-let backMap = false, dockMode = '';
+let backMap = false, dockMode = '', tgt = 0, tgtT = -1e9;
 function go(i, focusEl) {
   openTray(false);
-  window.scrollTo({ top: A[clamp(i, 0, A.length - 1)], behavior: smooth() });
+  tgt = clamp(i, 0, A.length - 1); tgtT = performance.now();
+  window.scrollTo({ top: A[tgt], behavior: smooth() });
+  if (!focusEl && !tgt) focusEl = $('ride');
   if (focusEl) focusEl.focus({ preventScroll: true });
 }
 
@@ -977,7 +997,9 @@ function draw(p) {
   const k0 = clamp(p, 0, 1); G.y = gy0 + (gy1 - gy0) * k0 * k0 * (3 - 2 * k0);
   const dir = ux < 0 ? -1 : 1;
   ridgesEl.forEach((r, i) => { r.style.transform = `translate3d(${((last / 2 - p) * RX[i] * dir).toFixed(2)}%,${f1(p * RY[i] * H / 100)}px,0)`; });
-  towers.forEach((g, i) => { const [x, y] = pos((i + 1 - p) * S); mv(g, x, y); });
+  towers.forEach((g, i) => { const [x, y] = pos((i + 1 - p) * S); mv(g, x, y); g.lastChild.style.opacity = x > 90 && x < W - 90 ? 1 : 0; });
+  // fade the lift out behind the summit panels
+  lift.style.opacity = chair.style.opacity = clamp(N + 1 - p, 0, 1).toFixed(3);
   const dB = -p * S - 130 * cs, [bx, by] = pos(dB), [tx, ty] = pos(dB + cableL);
   mv(baseL, bx, by); mv(topL, tx, ty);
   mv(cUp, bx, by - 1.2, ` rotate(${deg.toFixed(2)}deg)`);
@@ -1023,38 +1045,50 @@ function loop(tms) {
   place(pC, tms);
   // the summit covers the scene, so stop drawing snow there
   if (pC < N + .6) { snow(v); snowing = true; } else if (snowing) { sctx.setTransform(1, 0, 0, 1, 0, 0); sctx.clearRect(0, 0, snowC.width, snowC.height); snowing = false; }
+  // rest after 15s without scrolling to save battery; onScroll starts it again
+  if (pC === pT && tms - lastMove > 15000) { running = false; return; }
   requestAnimationFrame(loop);
 }
-function start() { if (!running && !reduce) { running = true; requestAnimationFrame(loop); } }
+let lastMove = 0;
+function start() { lastMove = performance.now(); if (!running && !reduce) { running = true; requestAnimationFrame(loop); } }
 function staticDraw() { pC = drawn = pT; draw(reduce ? 0 : pT); if (reduce) dockState(pT); place(reduce ? 0 : pT, 0); }
 function onScroll() {
   pT = pFrom(scrollY);
   if (!tray.hidden && Math.abs(scrollY - trayY) > 24) openTray(false);
-  if (reduce) { dockState(pT); prog.style.transform = `scaleX(${clamp(pT / (N + 1), 0, 1).toFixed(4)})`; }
+  if (reduce) { dockState(pT); prog.style.transform = `scaleX(${clamp(pT / (N + 1), 0, 1).toFixed(4)})`; } else start();
 }
 addEventListener('scroll', onScroll, { passive: true });
 let lastW = 0, rz = 0;
 addEventListener('resize', () => { cancelAnimationFrame(rz); rz = requestAnimationFrame(() => { if (innerWidth !== lastW || !mob) { lastW = innerWidth; layout(); } measure(); onScroll(); staticDraw(); }); });
-const step = d => { if (d > 0 && dockMode === 'base') return go(0); if (d > 0 && dockMode === 'map') return go(N + 1, $('sumH')); if (d < 0) backMap = false; go(d > 0 ? Math.floor(pT + .05) + 1 : Math.ceil(pT - .05) - 1); };
+// count from where a smooth scroll is headed, not from where it is right now
+const step = d => {
+  if (d > 0 && dockMode === 'base') return go(0);
+  if (d > 0 && dockMode === 'map') return go(N + 1, $('sumH'));
+  if (d < 0) backMap = false;
+  if (performance.now() - tgtT < 900 && Math.abs(scrollY - A[tgt]) > 4) return go(tgt + d);
+  go(d > 0 ? Math.floor(pT + .05) + 1 : Math.ceil(pT - .05) - 1);
+};
 nextB.addEventListener('click', () => step(1));
 prevB.addEventListener('click', () => step(-1));
 document.addEventListener('keydown', e => {
   if (e.altKey || e.ctrlKey || e.metaKey) return;
   if (e.key === 'Escape') { openTray(false); return; }
   if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
-  if (e.target.closest && e.target.closest('.slides,.stays,input,textarea')) return;
+  // only page through stops when focus isn't on a control
+  const t = e.target;
+  if (t !== document.body && t !== de && !/^H[1-3]$/.test(t.tagName) && !(t.closest('.dock') && !t.closest('.tray'))) return;
   e.preventDefault();
   if (e.key === 'ArrowLeft') step(-1); else if (pT < N + .5) step(1);
 });
 
-const fs = $('fs'), de = document.documentElement;
+const fs = $('fs');
 if (de.requestFullscreen && document.fullscreenEnabled) {
   fs.hidden = false;
   fs.addEventListener('click', () => {
     try { if (document.fullscreenElement) document.exitFullscreen(); else { const r = de.requestFullscreen(); if (r && r.catch) r.catch(() => {}); } } catch (err) {}
   });
 }
-if (mq.addEventListener) mq.addEventListener('change', e => { reduce = e.matches; layout(); measure(); onScroll(); staticDraw(); start(); });
+if (mq.addEventListener) mq.addEventListener('change', e => { reduce = e.matches; $('mtn')[reduce ? 'pauseAnimations' : 'unpauseAnimations'](); layout(); measure(); onScroll(); staticDraw(); start(); });
 
 update(false);
 lastW = innerWidth; layout(); measure(); onScroll(); staticDraw(); start();

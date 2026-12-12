@@ -163,8 +163,8 @@ window.TRIP = (() => {
     const fits = r.stays.filter(s => s.sleeps >= n && s.price[plan]).sort((a, b) => a.price[plan] - b.price[plan]);
     if (!fits.length) return null;
     const s = fits[0], gas = (r.rt / 26) * 3 + (n === 6 ? (r.rt / 32) * 3 : 0);
-    const parts = { stay: s.price[plan] * 1.12 / n, stayName: s.name, gas: gas / n, ski: r.ski[plan], rent: r.rent ? r.rent[plan] : null, food: 25 * plans[plan].food };
-    parts.total = Math.round(parts.stay + parts.gas + parts.ski + parts.food);
+    const R = Math.round, parts = { stay: R(s.price[plan] * 1.12 / n), stayName: s.name, gas: R(gas / n), ski: r.ski[plan], rent: r.rent ? r.rent[plan] : null, food: 25 * plans[plan].food };
+    parts.total = parts.stay + parts.gas + parts.ski + parts.food;
     return parts;
   };
   const estimate = (r, plan, n) => { const b = breakdown(r, plan, n); return b && b.total; };
@@ -181,7 +181,7 @@ window.TRIP = (() => {
       'Vote in the group chat by Friday, Dec 18',
       'One person books the place, and everyone Venmos them their share the same day',
       'Read the stay\'s cancellation policy before booking. If someone drops out after the free-cancellation date, they still owe their share',
-      'Buy lift tickets online ahead where you can. Prices go up closer to the day',
+      'Buy lift tickets online ahead where you can. Several of these resorts charge less in advance',
     ],
     pack: [
       'Waterproof ski pants and jacket. Jeans get soaked',
