@@ -255,6 +255,7 @@ a.sl:not([href]){cursor:default}
 .tre{font-size:var(--t2);font-weight:600;text-align:center}
 
 @media (max-width:600px){.tsub{display:none}}
+@media (max-width:399px){.wd{display:none}}
 @media (min-width:600px){
   .slides{aspect-ratio:4/3}
   .map{margin:0 auto;width:100%;max-width:600px}
@@ -782,7 +783,7 @@ const cmpCost = [];
   const phone = (byId('canaan').deal || '').match(/\d{3}-\d{3}-\d{4}/);
   const items = [
     ['Sunday or Monday?', [dots(Object.values(PL).map(P => P.label + ': ' + P.dates + ', ' + P.nights + ' nights. Ski ' + P.skiNames + ', drive home Thursday').concat(monOnly.length ? ['Only open if we leave Monday: ' + monOnly.join(', ')] : []))]],
-    ['Cars', [el('p', null, T.group), el('p', null, T.driving), dots(Object.keys(sizesBy).map(c => { const z = sizesBy[c]; return (z.length > 1 ? z[0] + ' to ' + z[z.length - 1] : z[0]) + ' of us: ' + c; }).concat(['With 6, the cost estimate adds gas for the second car'], awd.length ? ['With 6, these stays say they need AWD, so the sedan may not make it: ' + awd.join(', ')] : []))]],
+    ['Cars', [el('p', null, T.group), el('p', null, T.driving), dots(Object.keys(sizesBy).map(c => { const z = sizesBy[c]; return (z.length > 1 ? z[0] + ' to ' + z[z.length - 1] : z[0]) + ' of us: ' + c; }).concat(['With 6, the cost estimate adds gas for the second car'], awd.length ? ['With 6, these stays say they need AWD, so the sedan may not make it: ' + awd.join(', ') + '. The estimate skips them when another stay fits'] : []))]],
     ['Student deals', [dots([
       [byId('wintergreen').name + ': join the free ', out(null, 'e-Club', 'https://www.wintergreenresort.com/eclub/'), ' at least a day ahead, then buy ', out(null, 'Student Daze', byId('wintergreen').dealUrl), ' at the window with your student ID'],
       ['App Ski Mountain (' + byId('highcountry').name + '): ', out(null, 'buy online', byId('highcountry').dealUrl), ' ahead, then show your student ID and class schedule at pickup'],
@@ -832,7 +833,7 @@ function trayInfo() {
 function update(changed) {
   const P = PL[plan];
   $('hDates').textContent = P.dates;
-  $('setT').textContent = n + ' of us, leave ' + P.short;
+  $('setT').replaceChildren(n + ' of us, ', el('span', 'wd', 'leave '), P.short);
   segBtns.forEach(([b, k, v]) => b.setAttribute('aria-pressed', String(k === 'n' ? v === n : v === plan)));
   cards.forEach(c => {
     const b = T.breakdown(c.r, plan, n);
